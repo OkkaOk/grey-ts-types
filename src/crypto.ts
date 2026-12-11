@@ -19,7 +19,7 @@ declare namespace GreyHack {
 		 * if (wifiPassword === null)
 		 * 	exit("Failed to crack wifi password");
 		 * 
-		 * console.log(`The wifi password for ${best.essid} is: ${wifiPassword}`);
+		 * console.log(`The wifi password is: ${wifiPassword}`);
 		 */
 		aircrack(path: string): string | null;
 

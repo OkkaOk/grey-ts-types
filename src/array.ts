@@ -1,53 +1,128 @@
 interface Array<T> {
-	readonly length: number; // In greyscript this was len()
+	/**
+	 * Returns a number representing the count of values inside the array.
+	 * 
+	 */
+	readonly length: number;
 
-	/** Returns a boolean indicating if the provided index exists in the array */
+	/**
+	 * Returns a boolean indicating if the provided index exists in the array.
+	 * 
+	 * @example
+	 * const myList = [42, 6, 3];
+	 * if (myList.hasIndex(1)) {
+	 * 	console.log("List contains index of 1.");
+	 * }
+	 */
 	hasIndex(index: number): boolean;
 
-	/** Returns the index of the first occurrence of a value in an array, or null if it is not present. */
+	/**
+	 * Returns the index of the first occurrence of a value in an array, or null if it is not present. Optionally a start index can be provided.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * const index = myList.indexOf(42);
+	 * if (index !== null) {
+	 * 	console.log("The answer for everything is at the following index: " + index);
+	 * }
+	 */
 	indexOf(value: T, offset?: number): number | null;
 
-	/** Returns an array containing the indexes of the array */
+	/**
+	 * Returns an array containing all available indexes of the array.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * for (const i of myList.indexes()) {
+	 * 	console.log(myList[i]);
+	 * }
+	 */
 	indexes(): number[];
 
-	/** Inserts a value into the array at the provided index. This method mutates the array and returns a reference to the same array. */
+	/**
+	 * Inserts a value into the array at the provided index. This method mutates the array and returns a reference to the same array.
+	 * 
+	 * If the passed index is not a number, an error is thrown, preventing further script execution.
+	 * @example
+	 * const myList = [1, 3];
+	 * myList.insert(1, 42);
+	 * console.log("This list does contain the answer to everything: " + myList.join(", "));
+	 */
 	insert(index: number, value: T): T[];
 
 	/**
-	 * Returns a concatenated string containing all stringified values inside the list. These values will be separated via the provided separator.
+	 * Returns a concatenated string containing all stringified values inside the array, joined by the provided delimiter.
 	 * 
-	 * In case the list exceeds `16777215L` items or the delimiter exceeds 128 characters, this method will throw an error, interrupting further script execution.
+	 * In case the array exceeds `16777215L` items or the delimiter exceeds 128 characters, this method will throw an error, interrupting further script execution.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * console.log(myList.join("-"));
 	 */
 	join(delimiter: string): string;
 
-	/** Removes the first element from an array and returns it. If the array is empty, null is returned. */
+	/**
+	 * Returns and removes the first element from an array. This operation mutates the array. If the array is empty, null is returned.
+	 * 
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * const answer = myList.shift();
+	 * console.log("Answer to everything: " + answer);
+	 */
 	shift(): T | null;
 
 	/** Inserts new elements at the start of an array, and returns the new length of the array. */
 	unshift(...items: T[]): number;
 
-	/** Removes the last element from an array and returns it. If the array is empty, null is returned. */
+	/**
+	 * Returns and removes the last element from an array. This operation mutates the array. If the array is empty, null is returned.
+	 * @example
+	 * const myList = [1, 3, 42];
+	 * const answer = myList.pop();
+	 * console.log("Answer to everything: " + answer);
+	 */
 	pop(): T | null;
 
-	/** Appends new elements to the end of an array, and returns the new length of the array. */
+	/**
+	 * Appends new elements to the end of an array, and returns the new length of the array.
+	 */
 	push(...items: T[]): number;
 
 	/**
-	 * Removes an item from the list with the provided index. Due to the removal the list will get mutated.
+	 * Removes an item from the array with the provided index. Due to the removal the array will get mutated.
+	 * 
+	 * If the passed index is null, an error is thrown preventing further script execution.
+	 * @example
+	 * const myList = [1, 42, 3];
+	 * myList.remove(1);
+	 * console.log("This list does not contain the answer to everything: " + myList.join(", "));
 	 */
 	remove(index: number): null;
 
 	/**
-	 * Changes every value of the array that matches `oldValue` into `newValue`
+	 * Returns the updated array where every value matching `oldValue` gets replaced with `newValue`. Optionally the number of replacements can be limited via `maxCount`.
 	 * 
 	 * This method mutates the array and returns a reference to the same array.
+	 * @example
+	 * const myList = [1, 2, 2, 7];
+	 * myList.replace(2, 3);
+	 * console.log(myList.join(""));
 	 */
 	replace(oldValue: T, newValue: T, maxCount?: number): T[];
 
-	/** Reverses the elements in an array in place. This method mutates the array and returns a reference to the same array. */
+	/**
+	 * Reverses the order of all values in the array in place. This method mutates the array and returns a reference to the same array.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * myList.reverse();
+	 * console.log("Reversed list: " + myList.join(", "));
+	 */
 	reverse(): T;
 
-	/** Shuffles all values in the array. This method mutates the array. */
+	/**
+	 * Shuffles all values in the array. This operation will mutate the array.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * myList.shuffle();
+	 * console.log("New list order: " + myList.join(", "));
+	 */
 	shuffle(): null;
 
 	/** 
@@ -63,9 +138,24 @@ interface Array<T> {
 	 */
 	sort(key?: PropertyKey | null, ascending?: boolean): T[];
 
-	/** Returns a sum of all values inside the array. Any non-numeric values will be considered a zero. */
+	/**
+	 * Returns a sum of all values inside the array. Any non-numeric values will be considered a zero.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * console.log("Sum of all items in list: " + myList.sum());
+	 */
 	sum(): number;
 
+	/**
+	 * Returns an array containing all available values.
+	 * 
+	 * Note that this will not create a copy of the original array. The returned instance is the same as the original array, so any mutations made to the returned array will also affect the original one.
+	 * @example
+	 * const myList = [42, 1, 3];
+	 * for (const v of myList.values()) {
+	 * 	console.log(v);
+	 * }
+	 */
 	values(): T[];
 
 	// Custom ones

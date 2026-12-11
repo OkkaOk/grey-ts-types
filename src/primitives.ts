@@ -78,9 +78,9 @@ interface String {
 	/**
 	 * Returns a number which is parsed from the string as an integer.
 	 * 
-	 * In case the string is not numeric it will return the original string.
+	 * In case the string is not numeric it will return 0.
 	 */
-	toInt(): string | number;
+	toInt(): number;
 
 	/** Removes the leading and trailing white space characters from a string. */
 	trim(): string;

@@ -3,11 +3,11 @@ declare namespace GreyHack {
 		classID: "MetaMail";
 
 		/** 
-		 * Delete the email corresponding to the provided email ID.
+		 * Delete the emails corresponding to the provided email IDs.
 		 * 
-		 * Returns true if the email removal was successful. Otherwise, a string with an error message will be returned.
+		 * Returns true if at least one email removal was removed successfully. Otherwise, a string with an error message will be returned.
 		 */
-		delete(mailId: string): true | string;
+		delete(mailIds: string): true | string;
 
 		/**
 		 * Returns an array where each item is a string containing mail id, from, subject and a small preview of the content consisting of the first 125 characters.
@@ -17,11 +17,11 @@ declare namespace GreyHack {
 		fetch(): string[] | string;
 
 		/**
-		 * Returns a string containing the content of a mail related to the provided mail id.
+		 * Returns a list of strings containing the content of a mails related to the provided mail ids in the same order.
 		 * 
-		 * The mail id argument can be obtained with fetch. In case the mail cannot be found this method will return `Mail not found`.
+		 * If a mail doesn't exist, its element returns an string error.
 		 */
-		read(mailId: string): string;
+		read(mailIds: string): string[];
 
 		/**
 		 * Send a new mail to the provided email address.

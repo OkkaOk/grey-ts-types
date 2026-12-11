@@ -81,7 +81,7 @@ declare namespace GreyHack {
 		 * if (isType(shells, "string")) exit("Nothing to remove");
 		 * 
 		 * const removed = metax.rshellRemove(shells);
-		 * if (removed) {
+		 * if (removed === true) {
 		 * 	console.log("Removed rshells successfully!")
 		 * } else {
 		 * 	console.log("Failed to remove rshells.");

@@ -210,9 +210,9 @@ declare namespace GreyHack {
 	function programPath(): string;
 
 	/**
-	 * Generates an array where each item is a number. By default, if only one argument is provided, the list starts at the given value and decrements by one for each item.
+	 * Generates an array where each item is a number. By default, if only one argument is provided, the array starts at the given value and decrements by one for each item.
 	 * 
-	 * You can optionally define a start and end value, as well as customize the incremental value. However, if the incremental value is zero, or if the list exceeds `16777215L` items, the function will throw a runtime error.
+	 * You can optionally define a start and end value, as well as customize the incremental value. However, if the incremental value is zero, or if the array exceeds `16777215L` items, the function will throw a runtime error.
 	 */
 	function range(start: number, end?: number, increment?: number): number[];
 

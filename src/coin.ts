@@ -110,7 +110,7 @@ declare namespace GreyHack {
 		getUser(): string;
 
 		/**
-		 * Returns a list with the information of the last transaction.
+		 * Returns an array with the information of the last transaction.
 		 * 
 		 * Index 0 is a string with the other subWallet. Index 1 is an integer with the amount. Index 2 is a number indicating the direction of the transaction (0 for Deposit, 1 for Withdrawal). Index 3 is a string indicating the date of the transaction.
 		 * 
@@ -153,7 +153,7 @@ declare namespace GreyHack {
 		 * On success, an empty string will be returned. On failure, a string with an error message will be returned.
 		 */
 		cancelPendingTrade(coinName: string): string;
-		
+
 		/** Returns a number of coins of a given currency. In case of error, a string with the details is returned. */
 		getBalance(coinName: string): number | string;
 
@@ -179,14 +179,14 @@ declare namespace GreyHack {
 		getPin(): string;
 
 		/**
-		 * Returns a list where each item is a string with the names of the coins available in the wallet.
+		 * Returns an array where each item is a string with the names of the coins available in the wallet.
 		 * 
 		 * On failure this method returns a string with an error message.
 		 */
 		listCoins(): string[] | string;
 
 		/**
-		 * Returns a list where each item is a string containing the names of all the currencies that exist.
+		 * Returns an array where each item is a string containing the names of all the currencies that exist.
 		 * 
 		 * In case of failure, this method returns a string with details.
 		 */

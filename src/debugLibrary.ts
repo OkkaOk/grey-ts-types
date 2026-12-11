@@ -10,7 +10,7 @@ declare namespace GreyHack {
 		applyPatch(path: string): string;
 
 		/**
-		 * Returns a list containing a single partial computer object if zero-day vulnerabilities are detected within the specified memory zone. 
+		 * Returns an array containing a single partial computer object if zero-day vulnerabilities are detected within the specified memory zone. 
 		 * 
 		 * If a file path is provided, a partial file object associated with this path will also be included in the array. 
 		 * 

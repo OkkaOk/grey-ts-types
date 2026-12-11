@@ -2,3 +2,4 @@ node_modules
 tarballs
 dist
 .env
+.vscode

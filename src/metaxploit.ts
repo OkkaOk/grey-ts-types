@@ -77,7 +77,7 @@ declare namespace GreyHack {
 		 * const metax = includeLib("/lib/metaxploit.so");
 		 * if (!isType(metax, "MetaxploitLib")) exit("Failed to get metaxploit");
 		 * 
-		 * const shells = rshell.rshellServer();
+		 * const shells = metax.rshellServer();
 		 * if (isType(shells, "string")) exit("Nothing to remove");
 		 * 
 		 * const removed = metax.rshellRemove(shells);

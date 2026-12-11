@@ -67,6 +67,29 @@ declare namespace GreyHack {
 		rshellClient(ip: string, port: number, processName?: string): true | string;
 
 		/**
+		 * Removes reverse shells connected to this computer's rshell service.
+		 * 
+		 * With no argument, removes every shell on the forwarded service port; with an array of reverse shell objects, removes only matching connections.
+		 * 
+		 * Returns true when at least one connection was removed and false otherwise. Invalid arguments, a missing service or port forward, a CTF network, and unavailable internet return the game's error string.
+		 * 
+		 * @example
+		 * const metax = includeLib("/lib/metaxploit.so");
+		 * if (!isType(metax, "MetaxploitLib")) exit("Failed to get metaxploit");
+		 * 
+		 * const shells = rshell.rshellServer();
+		 * if (isType(shells, "string")) exit("Nothing to remove");
+		 * 
+		 * const removed = metax.rshellRemove(shells);
+		 * if (removed) {
+		 * 	console.log("Removed rshells successfully!")
+		 * } else {
+		 * 	console.log("Failed to remove rshells.");
+		 * }
+		 */
+		rshellRemove(shells?: Shell[]): boolean | string;
+
+		/**
 		 * This method returns an array of {@link Shell} objects that have been reverse shell connected to this computer. 
 		 * 
 		 * To manage the connections received, the rshell service must be installed on the machine that receives the victims' connections. 

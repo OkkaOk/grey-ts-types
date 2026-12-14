@@ -3,7 +3,7 @@ declare namespace GreyHack {
 		classID: "ftpShell";
 
 		/** Returns a computer related to the shell. */
-		hostComputer: FtpComputer;
+		get hostComputer(): FtpComputer;
 
 		/**
 		 * Send a file to the computer related to the provided shell.
@@ -21,7 +21,7 @@ declare namespace GreyHack {
 		classID: "shell";
 
 		/** Returns a computer related to the shell. */
-		hostComputer: Computer;
+		get hostComputer(): Computer;
 
 		/** 
 		 * Compiles a plain code file provided in the arguments to a binary. 

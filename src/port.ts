@@ -10,7 +10,7 @@ declare namespace GreyHack {
 		 * 	console.log("Port " + port.portNumber + " is in use!");
 		 * }
 		 */
-		portNumber: number;
+		get portNumber(): number;
 
 		/**
 		 * Returns a boolean, where true indicates that the specified port is closed and false indicates that the port is open.

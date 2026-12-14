@@ -3,10 +3,10 @@ declare namespace GreyHack {
 		classID: "MetaLib";
 
 		/** The name of the library. An example of a name would be `init.so`. */
-		libName: string;
+		get libName(): string;
 
 		/** Version number of the library. An example of a version number would be `1.0.0`. */
-		version: string;
+		get version(): string;
 
 		/** 
 		 * Returns a library in debug mode as a {@link DebugLibrary} object. 

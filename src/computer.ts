@@ -42,13 +42,13 @@ declare namespace GreyHack {
 		classID: "computer";
 
 		/** The local IP address of the computer */
-		localIp: string;
+		get localIp(): string;
 
 		/** The public IP address of the computer */
-		publicIp: string;
+		get publicIp(): string;
 
-		/** Returns `WIFI` or `ETHERNET` depending on the connection type the computer is currently using */
-		activeNetCard(): "WIFI" | "ETHERNET";
+		/** The connection type the computer is currently using */
+		get activeNetCard(): "WIFI" | "ETHERNET";
 
 		/**
 		 * Changes the password of an existing user on the computer.

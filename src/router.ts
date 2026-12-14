@@ -10,7 +10,7 @@ declare namespace GreyHack {
 		 * 
 		 * console.log("BSSID: " + router.bssidName);
 		 */
-		bssidName: string;
+		get bssidName(): string;
 
 		/**
 		 * A string with the ESSID value of the router.
@@ -20,7 +20,7 @@ declare namespace GreyHack {
 		 * 
 		 * console.log("ESSID: " + router.essidName);
 		 */
-		essidName: string;
+		get essidName(): string;
 
 		/**
 		 * A string with the version of the `kernel_router.so` library.
@@ -30,7 +30,7 @@ declare namespace GreyHack {
 		 * 
 		 * console.log("Kernel router version: " + router.kernelVersion);
 		 */
-		kernelVersion: string;
+		get kernelVersion(): string;
 
 		/**
 		 * A string with the local IP address of the router.
@@ -40,7 +40,7 @@ declare namespace GreyHack {
 		 * 
 		 * console.log("Local IP: " + router.localIp);
 		 */
-		localIp: string;
+		get localIp(): string;
 
 		/**
 		 * A string with the public IP address of the router.
@@ -50,7 +50,7 @@ declare namespace GreyHack {
 		 * 
 		 * console.log("Public IP: " + router.publicIp);
 		 */
-		publicIp: string;
+		get publicIp(): string;
 
 		/**
 		 * Returns an array where each item is an open port related to the device of the provided LAN IP address. The device needs to be within the network of the router.

@@ -2,8 +2,8 @@ declare namespace GreyHack {
 	interface SmartAppliance {
 		classID: "SmartAppliance";
 
-		/** Returns a string with the appliance model ID. */
-		model(): string;
+		/** The appliance model ID. */
+		get model(): string;
 
 		/** 
 		 * Overrides the power and temperature settings of the appliance. 

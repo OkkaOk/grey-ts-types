@@ -7,7 +7,7 @@ declare namespace GreyHack {
 		 * 
 		 * In case there is no parent folder null will be returned instead. Is also null if the file gets deleted before accessing this.
 		 */
-		parent: FtpFile | null;
+		get parent(): FtpFile | null;
 
 		/**
 		 * Returns an array of files inside this folder.
@@ -36,14 +36,14 @@ declare namespace GreyHack {
 		 * 
 		 * In case there is no parent folder null will be returned instead. Is also null if the file gets deleted before accessing this.
 		 */
-		parent: File | null;
+		get parent(): File | null;
 
 		/**
 		 * Indicates if the file is a binary and can be imported by other scripts.
 		 * 
 		 * Note that accessing this property after the file got deleted will cause the script to crash.
 		 */
-		allowImport: boolean;
+		get allowImport(): boolean;
 
 		/**
 		 * Returns an array of files inside this folder.
@@ -215,13 +215,13 @@ declare namespace GreyHack {
 		classID: "ftpFile" | "file";
 
 		/** The name of the file. Is null if the file gets deleted before accessing this */
-		name: string | null;
+		get name(): string | null;
 
 		/** The name of the group this file belongs to. Is null if the file gets deleted before accessing this */
-		group: string | null;
+		get group(): string | null;
 
 		/** The name of the file owner. Is null if the file gets deleted before accessing this */
-		owner: string | null;
+		get owner(): string | null;
 
 		/** 
 		 * The permissions of the file. Is null if the file gets deleted before accessing this
@@ -236,7 +236,7 @@ declare namespace GreyHack {
 		 * console.log("Group permissions: " + binFolder.permissions.slice(4, 7));
 		 * console.log("Other permissions: " + binFolder.permissions.slice(7, 10));
 		 */
-		permissions: string | null;
+		get permissions(): string | null;
 
 		/** 
 		 * The size of the file in bytes. Is null if the file gets deleted before accessing this
@@ -252,7 +252,7 @@ declare namespace GreyHack {
 		 * 	console.log("File size is below 1000 bytes.");
 		 * }
 		 */
-		size: string | null;
+		get size(): string | null;
 
 		/**
 		 * The timestamp of the file, formatted as `"dd/MMM/yyyy HH:mm"` using invariant English month abbreviations, for example `"05/Mar/2026 14:07"`.
@@ -264,7 +264,7 @@ declare namespace GreyHack {
 		 * 
 		 * console.log("Last modified: " + lsBinary.date);
 		 */
-		date: string | null;
+		get date(): string | null;
 
 		/**
 		 * Copies a file or folder to the destination provided.

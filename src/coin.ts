@@ -88,11 +88,11 @@ declare namespace GreyHack {
 	interface SubWallet {
 		classID: "subwallet";
 
+		/** The name of the wallet to which this subwallet belongs. */
+		get walletUsername(): string;
+
 		/** Returns a boolean indicating if the credentials are correct. For some cases, this method will return a string with an error message. */
 		checkPassword(password: string): true | string;
-
-		/** Returns a string with the name of the wallet to which this subwallet belongs. */
-		walletUsername(): string;
 
 		/** Deletes the account registered in the cryptocurrency.
 		 * 

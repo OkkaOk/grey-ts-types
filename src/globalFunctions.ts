@@ -45,7 +45,7 @@ declare namespace GreyHack {
 	function str(value: any): string;
 	function time(): number;
 	function userBankNumber(): string | null;
-	function userInput(message?: string, isPassword?: boolean, anyKey?: boolean, addToHistory?: boolean): string;
+	function userInput(message?: string, isPassword?: boolean, anyKey?: boolean, addToHistory?: boolean, echo?: boolean): string;
 	function pollInput(): string;
 	function userMailAddress(): string | null;
 	function wait(seconds?: number): null;
@@ -334,9 +334,10 @@ declare var userBankNumber: typeof GreyHack.userBankNumber;
  * Using this function during an SSH encryption process will throw a runtime error and halt further script execution.
  *
  * @param message A message to display on the terminal
- * @param isPassword hide what's being typed
- * @param anyKey capture a single key press and return
- * @param addToHistory saves the input to the input history, allowing it to be recalled with the arrow keys
+ * @param isPassword Hide what's being typed
+ * @param anyKey Capture a single key press and return
+ * @param addToHistory Saves the input to the input history, allowing it to be recalled with the arrow keys
+ * @param echo Should the input be displayed, defaults to true
  */
 declare var userInput: typeof GreyHack.userInput;
 

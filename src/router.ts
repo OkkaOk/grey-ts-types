@@ -81,7 +81,7 @@ declare namespace GreyHack {
 		/**
 		 * Returns an array where each item is a string representing a LAN IP address.
 		 *
-		 * All devices are within the network of the router and can be reached by using {@link Shell.ping}. Some of the devices might be behind a firewall.
+		 * All devices are within the network of the router and can be reached by using {@link Shell.ping ping}. Some of the devices might be behind a firewall.
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();

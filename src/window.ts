@@ -141,7 +141,7 @@ declare namespace GreyHack {
 		/**
 		 * Adds a progress bar and returns its widget.
 		 *
-		 * Its value goes from 0 (empty) to 1 (full). Only the program can change it, with {@link Widget.setValue}.
+		 * Its value goes from 0 (empty) to 1 (full). Only the program can change it, with {@link GreyHack.ValueWidget.setValue setValue}.
 		 */
 		addProgress(id: string, value?: number): ProgressWidget;
 

@@ -75,7 +75,7 @@ declare namespace GreyHack {
 		/**
 		 * Launches an active terminal.
 		 *
-		 * The terminal's color will change, displaying the IP of the connected shell. Script execution will be stopped upon starting a new terminal, unless this is called from another script that was executed via {@link Shell.launch}. In that case, you will enter the shell after closing your root-level script within that terminal window.
+		 * The terminal's color will change, displaying the IP of the connected shell. Script execution will be stopped upon starting a new terminal, unless this is called from another script that was executed via {@link launch}. In that case, you will enter the shell after closing your root-level script within that terminal window.
 		 *
 		 * Using this method within an SSH encryption process will cause an error to be thrown, preventing further script execution.
 		 */

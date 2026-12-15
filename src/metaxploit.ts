@@ -25,7 +25,7 @@ declare namespace GreyHack {
 		 *
 		 * Note that if the port is set to zero, it will return a {@link NetSession} related to the kernel router.
 		 *
-		 * The main purpose of this method is to gain a {@link NetSession} and then use {@link NetSession.dumpLib} to receive a {@link MetaLib} object to exploit vulnerabilities.
+		 * The main purpose of this method is to gain a {@link NetSession} and then use {@link NetSession.dumpLib dumpLib} to receive a {@link MetaLib} object to exploit vulnerabilities.
 		 *
 		 * In case of failure, this method will return null. If this method is used within an SSH encryption process or with disabled internet, or if an invalid target IP is provided, this method will throw a runtime exception.
 		 *
@@ -111,7 +111,7 @@ declare namespace GreyHack {
 		/**
 		 * Returns an array where each item is a string representing a memory area which has vulnerabilities related to the provided library.
 		 *
-		 * These memory areas can be used to make further scans via {@link Metaxploit.scanAddress}.
+		 * These memory areas can be used to make further scans via {@link Metaxploit.scanAddress scanAddress}.
 		 *
 		 * In case of failure, this method returns null instead.
 		 *

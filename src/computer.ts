@@ -174,8 +174,17 @@ declare namespace GreyHack {
 		 *
 		 * If the active network card is not a Wi-Fi card, an error will be thrown, preventing any further script execution.
 		 *
-		 * @returns null if no matching netDevice can be found, otherwise the available networks
+		 * @returns The available networks or a string in case of an error.
+		 *
+		 * @example
+		 * const computer = getShell().hostComputer;
+		 * const networks = computer.wifiNetworks("wlan0");
+		 *
+		 * if (isType(networks, "string")) exit(networks);
+		 *
+		 * const info = "BSSID PWR ESSID\n" + networks.join("\n");
+		 * console.log(formatColumns(info))
 		 */
-		wifiNetworks(netDevice: netDevice): string[] | null;
+		wifiNetworks(netDevice: netDevice): string[] | string;
 	}
 }

@@ -55,7 +55,7 @@ declare namespace GreyHack {
 		/**
 		 * Returns an array where each item is an open port related to the device of the provided LAN IP address. The device needs to be within the network of the router.
 		 *
-		 * In case of failure, this method will return `null` or a string with details. Empty or invalid addresses return error strings, such as `"device_ports: Invalid arguments"`, instead of raising an exception.
+		 * In case of failure, this method will return `null` or a string with details. Empty or invalid addresses return error strings.
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();

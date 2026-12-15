@@ -163,8 +163,33 @@ declare namespace GreyHack {
 		 * The key of the record represents the WalletID of the player who has made the offer, and the value of the record is an array where index 0 represents the type of offer with a string (Buy/Sell), index 1 represents the amount to sell or buy, and index 2 represents the price per unit.
 		 *
 		 * In case of failure, this method returns a string with details.
+		 *
+		 * @example
+		 * const blockchain = includeLib("/lib/blockchain.so");
+		 * if (!isType(blockchain, "blockChainLib")) exit("Failed to load blockchain.so");
+		 *
+		 * const wallet = blockchain.loginWallet("test", "test");
+		 * if (!isType(wallet, "wallet")) exit("Failed to login to wallet");
+		 *
+		 * const offers = wallet.getGlobalOffers("BTC");
+		 * if (isType(offers, "string")) exit(offers);
+		 *
+		 * for (const walletId of Object.keys(offers)) {
+		 * 	const trade = offers[walletId];
+		 * 	const isBuying = trade[0] === "Buy";
+		 * 	const quantity = trade[1];
+		 * 	const unitPrice = trade[2];
+		 *
+		 * 	console.log("<b>" + walletId + "</b>");
+		 * 	if (isBuying) {
+		 * 		console.log("<color=green>Is buying</color>");
+		 * 	} else {
+		 * 		console.log("<color=yellow>Is selling</color>");
+		 * 	}
+		 * 	console.log(`${quantity} coins with a unit price of ${unitPrice}\n`);
+		 * }
 		 */
-		getGlobalOffers(coinName: string): string | Record<"Buy" | "Sell", [string, number, number]>;
+		getGlobalOffers(coinName: string): string | Record<string, ["Buy" | "Sell", number, number]>;
 
 		/**
 		 * Returns an array with the pending sale or purchase offer of this wallet for a certain currency.

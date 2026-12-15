@@ -41,12 +41,12 @@ type Record<K extends keyof any, T> = {
 /**
  * Exclude from T those types that are assignable to U
  */
-type Exclude<T, U> = (T extends U ? never : T);
+type Exclude<T, U> = T extends U ? never : T;
 
 /**
  * Extract from T those types that are assignable to U
  */
-type Extract<T, U> = (T extends U ? T : never);
+type Extract<T, U> = T extends U ? T : never;
 
 /**
  * Construct a type with the properties of T except for those in type K.

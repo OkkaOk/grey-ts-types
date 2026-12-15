@@ -1,13 +1,13 @@
 interface Array<T> {
 	/**
 	 * Returns a number representing the count of values inside the array.
-	 * 
+	 *
 	 */
 	readonly length: number;
 
 	/**
 	 * Returns a boolean indicating if the provided index exists in the array.
-	 * 
+	 *
 	 * @example
 	 * const myList = [42, 6, 3];
 	 * if (myList.hasIndex(1)) {
@@ -39,7 +39,7 @@ interface Array<T> {
 
 	/**
 	 * Inserts a value into the array at the provided index. This method mutates the array and returns a reference to the same array.
-	 * 
+	 *
 	 * If the passed index is not a number, an error is thrown, preventing further script execution.
 	 * @example
 	 * const myList = [1, 3];
@@ -50,7 +50,7 @@ interface Array<T> {
 
 	/**
 	 * Returns a concatenated string containing all stringified values inside the array, joined by the provided delimiter.
-	 * 
+	 *
 	 * In case the array exceeds `16777215L` items or the delimiter exceeds 128 characters, this method will throw an error, interrupting further script execution.
 	 * @example
 	 * const myList = [42, 1, 3];
@@ -60,7 +60,7 @@ interface Array<T> {
 
 	/**
 	 * Returns and removes the first element from an array. This operation mutates the array. If the array is empty, null is returned.
-	 * 
+	 *
 	 * @example
 	 * const myList = [42, 1, 3];
 	 * const answer = myList.shift();
@@ -87,7 +87,7 @@ interface Array<T> {
 
 	/**
 	 * Removes an item from the array with the provided index. Due to the removal the array will get mutated.
-	 * 
+	 *
 	 * If the passed index is null, an error is thrown preventing further script execution.
 	 * @example
 	 * const myList = [1, 42, 3];
@@ -98,7 +98,7 @@ interface Array<T> {
 
 	/**
 	 * Returns the updated array where every value matching `oldValue` gets replaced with `newValue`. Optionally the number of replacements can be limited via `maxCount`.
-	 * 
+	 *
 	 * This method mutates the array and returns a reference to the same array.
 	 * @example
 	 * const myList = [1, 2, 2, 7];
@@ -125,14 +125,14 @@ interface Array<T> {
 	 */
 	shuffle(): null;
 
-	/** 
+	/**
 	 * Sorts the values of an array alphanumerically.
-	 * 
+	 *
 	 * This operation mutates the original array. Optionally, a key can be provided, which is used if the items are objects or arrays. Finally, this method returns the updated array.
 	 * @example
 	 * const myArray = [{ key: 123 }, { key: 5 }, { key: 17 }];
 	 * myArray.sort("key");
-	 * 
+	 *
 	 * const numbers = [4,2,6,3,1,7,5];
 	 * numbers.sort()
 	 */
@@ -148,7 +148,7 @@ interface Array<T> {
 
 	/**
 	 * Returns an array containing all available values.
-	 * 
+	 *
 	 * Note that this will not create a copy of the original array. The returned instance is the same as the original array, so any mutations made to the returned array will also affect the original one.
 	 * @example
 	 * const myList = [42, 1, 3];
@@ -161,13 +161,13 @@ interface Array<T> {
 	// Custom ones
 
 	/**
-	* Changes all array elements from `start` to `end` index to a static `value` and returns the modified array
-	* @param value value to fill array section with
-	* @param start index to start filling the array at. If start is negative, it is treated as
-	* length+start where length is the length of the array.
-	* @param end index to stop filling the array at. If end is negative, it is treated as
-	* length+end.
-	*/
+	 * Changes all array elements from `start` to `end` index to a static `value` and returns the modified array
+	 * @param value value to fill array section with
+	 * @param start index to start filling the array at. If start is negative, it is treated as
+	 * length+start where length is the length of the array.
+	 * @param end index to stop filling the array at. If end is negative, it is treated as
+	 * length+end.
+	 */
 	fill(value: T, start?: number, end?: number): this;
 
 	/** Determines whether an array includes a certain element, returning true or false as appropriate. */
@@ -196,18 +196,18 @@ interface Array<T> {
 
 	/**
 	 * Returns a copy of a section of an array. For both start and end, a negative index can be used to indicate an offset from the end of the array.
-	 * 
-	 * For example, -2 refers to the second to last element of the array. 
-	 * @param start The beginning index of the specified portion of the array. If start is undefined, then the slice begins at index 0. 
+	 *
+	 * For example, -2 refers to the second to last element of the array.
+	 * @param start The beginning index of the specified portion of the array. If start is undefined, then the slice begins at index 0.
 	 * @param end The end index of the specified portion of the array. This is exclusive of the element at the index 'end'. If end is undefined, then the slice extends to the end of the array.
 	 * */
 	slice(start?: number, end?: number): T[];
 
 	/**
 	 * Removes elements from an array and returns the deleted elements.
-	 * 
-	 * For example, -2 refers to the second to last element of the array. 
-	 * @param start  The zero-based location in the array from which to start removing elements 
+	 *
+	 * For example, -2 refers to the second to last element of the array.
+	 * @param start  The zero-based location in the array from which to start removing elements
 	 * @param end The number of elements to remove. Omitting this argument will remove all elements from the start paramater location to end of the array.
 	 * */
 	splice(start: number, deleteCount?: number): T[];

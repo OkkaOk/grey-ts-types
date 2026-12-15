@@ -114,7 +114,7 @@ interface Math {
 
 	/**
 	 * Returns a random number between 0 and 1. Optionally a seed number can be provided.
-	 * 
+	 *
 	 * @example
 	 * const min = 10;
 	 * const max = 20;
@@ -125,7 +125,7 @@ interface Math {
 
 	/**
 	 * Returns the logarithm of a number. By default, the base is 10. Optionally the base can be changed.
-	 * 
+	 *
 	 * Note that this does not behave like the natural logarithm of JavaScript's `Math.log`.
 	 * @example
 	 * const a = 2;

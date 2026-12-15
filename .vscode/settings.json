@@ -1,4 +1,7 @@
 {
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
-	"js/ts.experimental.useTsgo": false
+	"js/ts.experimental.useTsgo": false,
+	"[typescript]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
 }

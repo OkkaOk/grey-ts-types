@@ -8,10 +8,11 @@
 		"dist/index.d.ts"
 	],
 	"devDependencies": {
+		"@biomejs/biome": "2.6.11",
 		"typescript": "^5.9.3"
 	},
 	"scripts": {
 		"prepare": "npm run build",
-		"build": "tsc"
+		"build": "bunx biome format --write && tsc"
 	}
 }

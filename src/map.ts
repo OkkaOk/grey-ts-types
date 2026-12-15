@@ -6,8 +6,8 @@ interface Map<K, V> {
 	delete(key: K): boolean;
 
 	/**
-	* Executes a provided function once per each key/value pair in the Map, in insertion order.
-	*/
+	 * Executes a provided function once per each key/value pair in the Map, in insertion order.
+	 */
 	forEach(callbackfn: (value: V, key: K, map: Map<K, V>) => void): void;
 
 	/**
@@ -27,13 +27,13 @@ interface Map<K, V> {
 	set(key: K, value: V): this;
 
 	/** Returns key, value pairs for every entry in the map. */
-    entries(): [K, V][];
+	entries(): [K, V][];
 
-    /** Returns an array of the keys in the map */
-    keys(): K[];
+	/** Returns an array of the keys in the map */
+	keys(): K[];
 
-    /** Returns an array of the values in the map */
-    values(): V[];
+	/** Returns an array of the values in the map */
+	values(): V[];
 
 	/**
 	 * @returns the number of elements in the Map.
@@ -42,7 +42,7 @@ interface Map<K, V> {
 }
 
 interface MapConstructor {
-	new(): Map<any, any>;
+	new (): Map<any, any>;
 	new <K, V>(entries?: readonly (readonly [K, V])[] | null): Map<K, V>;
 }
 

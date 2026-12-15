@@ -7,7 +7,7 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("BSSID: " + router.bssidName);
 		 */
 		get bssidName(): string;
@@ -17,7 +17,7 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("ESSID: " + router.essidName);
 		 */
 		get essidName(): string;
@@ -27,7 +27,7 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("Kernel router version: " + router.kernelVersion);
 		 */
 		get kernelVersion(): string;
@@ -37,7 +37,7 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("Local IP: " + router.localIp);
 		 */
 		get localIp(): string;
@@ -47,24 +47,24 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("Public IP: " + router.publicIp);
 		 */
 		get publicIp(): string;
 
 		/**
 		 * Returns an array where each item is an open port related to the device of the provided LAN IP address. The device needs to be within the network of the router.
-		 * 
+		 *
 		 * In case of failure, this method will return `null` or a string with details. Empty or invalid addresses return error strings, such as `"device_ports: Invalid arguments"`, instead of raising an exception.
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * for (const ip of router.devicesLanIp()) {
 		 * 	const ports = router.devicePorts(ip);
 		 * 	if (ports === null || isType(ports, "string"))
 		 * 		continue;
-		 * 
+		 *
 		 * 	const openPorts = ports.filter(port => !port.isClosed());
 		 * 	if (openPorts.length === 0) {
 		 * 		console.log(ip + " has no open ports");
@@ -80,12 +80,12 @@ declare namespace GreyHack {
 
 		/**
 		 * Returns an array where each item is a string representing a LAN IP address.
-		 * 
+		 *
 		 * All devices are within the network of the router and can be reached by using {@link Shell.ping}. Some of the devices might be behind a firewall.
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * for (const ip of router.devicesLanIp()) {
 		 * 	console.log(ip + " found!");
 		 * }
@@ -97,19 +97,19 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("Firewall rules: " + router.firewallRules().join(", "));
 		 */
 		firewallRules(): string[];
 
 		/**
 		 * Returns the network connection-speed pack number of the router.
-		 * 
+		 *
 		 * Returns `null` when the router cannot be resolved.
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * console.log("Connection speed: " + router.netSpeed());
 		 */
 		netSpeed(): 3 | 6 | 12 | 20 | 25 | null;
@@ -119,7 +119,7 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * for (const port of router.usedPorts()) {
 		 * 	const pingedPort = router.pingPort(port.portNumber);
 		 * 	if (!pingedPort) continue;
@@ -130,12 +130,12 @@ declare namespace GreyHack {
 
 		/**
 		 * Returns a string with information about the provided port, including details about the running service and its version.
-		 * 
+		 *
 		 * For example, the output could be `"http 1.0.0"`. If the operation fails, `null` will be returned.
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * for (const port of router.usedPorts()) {
 		 * 	console.log(router.portInfo(port));
 		 * }
@@ -147,7 +147,7 @@ declare namespace GreyHack {
 		 * @example
 		 * const router = getRouter();
 		 * if (!router) exit();
-		 * 
+		 *
 		 * for (const port of router.usedPorts()) {
 		 * 	console.log("Port " + port.portNumber + " is available!");
 		 * }

@@ -7,9 +7,7 @@
 		"module": "esnext",
 		"declaration": true,
 		"emitDeclarationOnly": true,
-		"outFile": "dist/index.d.ts",
+		"outFile": "dist/index.d.ts"
 	},
-	"include": [
-		"src/**/*.ts"
-	],
+	"include": ["src/**/*.ts"]
 }

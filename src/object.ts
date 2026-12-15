@@ -6,12 +6,12 @@ interface Object {
 }
 
 interface ObjectConstructor {
-	new(value?: any): Object;
+	new (value?: any): Object;
 
 	readonly prototype: Object;
 
 	/** Determines whether an object has a property with the specified name. */
-	hasOwn<T extends PropertyKey, U = object>(o: U, key: T): o is (T extends keyof U ? U : U & { [K in T]: unknown });
+	hasOwn<T extends PropertyKey, U = object>(o: U, key: T): o is T extends keyof U ? U : U & { [K in T]: unknown };
 
 	/**
 	 * Returns a key of the object that has a value equal to the given value
@@ -32,10 +32,10 @@ interface ObjectConstructor {
 	size<T extends Record<any, any>>(o: T): number;
 
 	/** Returns an array of keys of the object */
-	keys<T extends Record<any, any>>(o: T): (Exclude<keyof T, symbol>)[];
+	keys<T extends Record<any, any>>(o: T): Exclude<keyof T, symbol>[];
 
 	/** Returns an array of values of the object */
-	values<T extends Record<any, any>>(o: T): (T[keyof T])[];
+	values<T extends Record<any, any>>(o: T): T[keyof T][];
 
 	/** Returns sum of all values inside the given object. Any non-numeric values will be considered a zero. */
 	sum(o: Record<any, any>): number;
@@ -45,7 +45,7 @@ interface ObjectConstructor {
 
 	/**
 	 * Replaces each value of the object matching `oldValue` with `newValue`.
-	 * 
+	 *
 	 * This method will mutate the object
 	 * @example
 	 * const myObject = { status: "online" };
@@ -56,14 +56,14 @@ interface ObjectConstructor {
 
 	/**
 	 * Removes a key-value pair from the object. This method mutates the object.
-	 * 
+	 *
 	 * @returns a boolean indicating success
 	 */
 	remove<T extends Record<any, any>>(o: T, key: keyof T): boolean;
 
 	/**
 	 * Removes the first item of the object and returns it's key
-	 * 
+	 *
 	 * This method mutates the object.
 	 */
 	shift<T extends Record<any, any>>(o: T): keyof T | null;

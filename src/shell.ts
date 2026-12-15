@@ -15,6 +15,18 @@ declare namespace GreyHack {
 		 * In case of failure, this method will return a string with the cause. Otherwise, true will be returned. In case the string for sourceFile or destinationFolder is empty, an error will be thrown, preventing further script execution. Utilizing this method in an SSH encryption process will trigger an error, halting further script execution.
 		 */
 		scp: Shell["scp"];
+
+		/**
+		 * Copy a file from one computer to another over the network in an FTP session.
+		 *
+		 * @example
+		 * const hostShell = getShell();
+		 * const remoteFtpShell = hostShell.connectService("120.123.12.12", 21, "username", "mypass", "ftp");
+		 * if (!isType(remoteFtpShell, "ftpShell")) exit("Failed to connect to an FTP session");
+		 *
+		 * remoteFtpShell.put("/home/test/file.txt", "/home/guest/Downloads", hostShell)
+		 */
+		put(sourceFile: string, destinationFolder: string, remoteShell: Shell): true | string;
 	}
 
 	interface Shell {
@@ -70,7 +82,7 @@ declare namespace GreyHack {
 		 *
 		 * In case of failure, this method will return a string with the cause. Otherwise, true will be returned. In case the string for sourceFile or destinationFolder is empty, an error will be thrown, preventing further script execution. Utilizing this method in an SSH encryption process will trigger an error, halting further script execution.
 		 */
-		scp(file: string, folder: string, remoteShell: Shell, isUpload?: boolean): true | string;
+		scp(sourceFile: string, destinationFolder: string, remoteShell: Shell, isUpload?: boolean): true | string;
 
 		/**
 		 * Launches an active terminal.

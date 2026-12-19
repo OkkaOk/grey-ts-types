@@ -15,6 +15,7 @@ declare namespace GreyHack {
 		 * In case the current entity is a file instead of a folder, or the folder can no longer be found, this method will return null, so it is advisable to first use the `isFolder()` function before calling this method.
 		 *
 		 * If the folder exists but cannot be read, a string containing `"Permission denied: <path>"` is returned instead.
+		 * @targetName get_files
 		 */
 		getFiles(): FtpFile[] | string | null;
 
@@ -24,6 +25,7 @@ declare namespace GreyHack {
 		 * In case the current entity is a file instead of a folder, or the folder can no longer be found, this method will return null, so it is advisable to first use the `isFolder()` function before calling this method.
 		 *
 		 * If the folder exists but cannot be read, a string containing `"Permission denied: <path>"` is returned instead.
+		 * @targetName get_folders
 		 */
 		getFolders(): FtpFile[] | string | null;
 	}
@@ -42,6 +44,7 @@ declare namespace GreyHack {
 		 * Indicates if the file is a binary and can be imported by other scripts.
 		 *
 		 * Note that accessing this property after the file got deleted will cause the script to crash.
+		 * @targetName allow_import
 		 */
 		get allowImport(): boolean;
 
@@ -61,6 +64,7 @@ declare namespace GreyHack {
 		 * } else if (files !== null) {
 		 * 	for (const file of files) console.log(file.path());
 		 * }
+		 * @targetName get_files
 		 */
 		getFiles(): File[] | string | null;
 
@@ -80,6 +84,7 @@ declare namespace GreyHack {
 		 * for (const folder of folders) {
 		 * 	console.log(folder.path());
 		 * }
+		 * @targetName get_folders
 		 */
 		getFolders(): File[] | string | null;
 
@@ -120,6 +125,7 @@ declare namespace GreyHack {
 		 * if (!passwdFile) exit();
 		 *
 		 * console.log("File content: " + passwdFile.getContent());
+		 * @targetName get_content
 		 */
 		getContent(): string | null;
 
@@ -144,6 +150,7 @@ declare namespace GreyHack {
 		 * } else {
 		 * 	console.log("File content got changed successfully.");
 		 * }
+		 * @targetName set_content
 		 */
 		setContent(content: string): string | boolean | null;
 
@@ -165,6 +172,7 @@ declare namespace GreyHack {
 		 * } else if (groupResult !== null) {
 		 * 	console.log("There was an error while changing group: " + groupResult);
 		 * }
+		 * @targetName set_group
 		 */
 		setGroup(group: string, recursive?: boolean): string | null;
 
@@ -186,6 +194,7 @@ declare namespace GreyHack {
 		 * } else if (ownerResult !== null) {
 		 * 	console.log("There was an error while changing owner: " + ownerResult);
 		 * }
+		 * @targetName set_owner
 		 */
 		setOwner(owner: string, recursive?: boolean): string | null;
 
@@ -313,10 +322,15 @@ declare namespace GreyHack {
 		 * if (!lsBinary) exit();
 		 *
 		 * console.log("Is able to execute ls: " + lsBinary.hasPermission("x"));
+		 * @targetName has_permission
 		 */
 		hasPermission(perms: "r" | "w" | "x"): boolean | null;
 
-		/** Returns a boolean indicating if the file is a binary. The value is true if the file is a binary, false otherwise. Returns null if the file gets deleted */
+		/**
+		 * Returns a boolean indicating if the file is a binary.
+		 * The value is true if the file is a binary, false otherwise. Returns null if the file gets deleted.
+		 * @targetName is_binary
+		 */
 		isBinary(): boolean | null;
 
 		/**
@@ -326,10 +340,15 @@ declare namespace GreyHack {
 		 * if (!etcFolder) exit();
 		 *
 		 * console.log("Is a folder: " + etcFolder.isFolder());
+		 * @targetName is_folder
 		 */
 		isFolder(): boolean | null;
 
-		/** Returns a boolean indicating if the file is a symlink. The value is true if the file is a symlink, false otherwise. Returns null if the file gets deleted */
+		/**
+		 * Returns a boolean indicating if the file is a symlink.
+		 * The value is true if the file is a symlink, false otherwise. Returns null if the file gets deleted.
+		 * @targetName is_symlink
+		 */
 		isSymlink(): boolean | null;
 
 		/**

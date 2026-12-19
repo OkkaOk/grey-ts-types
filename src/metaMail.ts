@@ -40,6 +40,7 @@ declare namespace GreyHack {
 		 * if (isType(metaMail, "string")) exit("Failed to login to mail: " + metaMail);
 		 *
 		 * console.log(metaMail.deleteAll());
+		 * @targetName delete_all
 		 */
 		deleteAll(): true | string;
 

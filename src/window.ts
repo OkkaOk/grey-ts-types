@@ -42,6 +42,7 @@ declare namespace GreyHack {
 		 * 	wait(0.2);
 		 * }
 		 * window.close();
+		 * @targetName poll_event
 		 */
 		pollEvent(): GreyHack.WindowEventType | null;
 
@@ -74,6 +75,7 @@ declare namespace GreyHack {
 		 * 	if (evt.id === "ok") console.log("User: " + evt.values["user"]);
 		 * }
 		 * window.close();
+		 * @targetName wait_event
 		 */
 		waitEvent(): GreyHack.WindowEventType | null;
 	}
@@ -87,6 +89,7 @@ declare namespace GreyHack {
 		 * Adds a button and returns its widget
 		 *
 		 *  When the player presses it, the program receives a click event with the id of the button.
+		 * @targetName add_button
 		 */
 		addButton(id: string, text?: string): ButtonWidget;
 
@@ -94,6 +97,7 @@ declare namespace GreyHack {
 		 * Adds a checkbox with a caption and returns its widget. Its value is true when it is checked and false when it is not.
 		 *
 		 * When the player toggles it, the program receives a change event with the id of the checkbox.
+		 * @targetName add_checkbox
 		 */
 		addCheckbox(id: string, text?: string, value?: boolean): CheckBoxWidget;
 
@@ -101,6 +105,7 @@ declare namespace GreyHack {
 		 * Adds a container that stacks its widgets from top to bottom and returns it.
 		 *
 		 * The container has the same `add` methods as the window. Inside a row it is used to build columns.
+		 * @targetName add_column
 		 */
 		addColumn(id: string): WindowContainer;
 
@@ -110,6 +115,7 @@ declare namespace GreyHack {
 		 * Items is an array with up to 100 options, each one a string of at most 64 characters.
 		 *
 		 * Its value is the index of the selected option, starting at 0. When the player chooses an option, the program receives a change event with the id of the dropdown.
+		 * @targetName add_dropdown
 		 */
 		addDropdown(id: string, items?: string[], value?: number): DropdownWidget;
 
@@ -121,10 +127,14 @@ declare namespace GreyHack {
 		 * The text typed by the player is obtained with `waitEvent` or `pollEvent`. The object they return includes in values the content of every field, indexed by its id. The text can also be read with the `getValue` method of the field.
 		 *
 		 * If isPassword is true, the content is masked with asterisks.
+		 * @targetName add_input
 		 */
 		addInput(id: string, value?: string, isPassword?: boolean): InputWidget;
 
-		/** Adds a text label and returns its widget. The text accepts the same rich text tags as print and is limited to 4000 characters. */
+		/**
+		 * Adds a text label and returns its widget. The text accepts the same rich text tags as print and is limited to 4000 characters.
+		 * @targetName add_label
+		 */
 		addLabel(id: string, text?: string): LabelWidget;
 
 		/**
@@ -135,6 +145,7 @@ declare namespace GreyHack {
 		 * @param items An array with up to 100 items, each one a string of at most 64 characters. The lists of a window cannot add up to more than 400 rows in total.
 		 * @param value Sets the initial value of the list (i.e. its selected row)
 		 * @param rows The number of rows the list shows at once and sets its height. It accepts from 3 to 20, and a value outside that range is adjusted to the nearest limit. When there are more rows than can be displayed, scrolling is enabled.
+		 * @targetName add_list
 		 */
 		addList(id: string, items?: string[], value?: number, rows?: number): ListWidget;
 
@@ -142,6 +153,7 @@ declare namespace GreyHack {
 		 * Adds a progress bar and returns its widget.
 		 *
 		 * Its value goes from 0 (empty) to 1 (full). Only the program can change it, with {@link GreyHack.ValueWidget.setValue setValue}.
+		 * @targetName add_progress
 		 */
 		addProgress(id: string, value?: number): ProgressWidget;
 
@@ -149,6 +161,7 @@ declare namespace GreyHack {
 		 * Adds a container that stacks its widgets from left to right and returns it.
 		 *
 		 * The container has the same `add` methods as the window, so containers can be nested.
+		 * @targetName add_row
 		 */
 		addRow(id: string): WindowContainer;
 
@@ -172,6 +185,7 @@ declare namespace GreyHack {
 		 * 	if (evt.id === "save") console.log(evt.values["note"]);
 		 * }
 		 * window.close();
+		 * @targetName add_textarea
 		 */
 		addTextArea(id: string, value?: string, rows?: number): TextAreaWidget;
 	}

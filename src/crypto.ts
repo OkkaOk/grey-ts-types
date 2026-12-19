@@ -155,6 +155,7 @@ declare namespace GreyHack {
 		 * Checks whether the specified file is encrypted.
 		 *
 		 * Returns true if the file is encrypted, or false if it is not. If the check fails (e.g., due to a missing or unreadable file), a descriptive error message is returned as a string.
+		 * @targetName is_encrypted
 		 */
 		isEncrypted(filePath: string): boolean | string;
 
@@ -164,6 +165,7 @@ declare namespace GreyHack {
 		 * If these users also have an email account registered on the SMTP server, it will be indicated in the array.
 		 *
 		 * SMTP services are usually running on port 25. In case of failure, this method will return a string containing the cause.
+		 * @targetName smtp_user_list
 		 */
 		smtpUserList(ip: string, port: number): string[] | string;
 	}

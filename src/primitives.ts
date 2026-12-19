@@ -2,7 +2,6 @@ interface RegExp {}
 interface CallableFunction {}
 interface NewableFunction {}
 interface IArguments {}
-interface Boolean {}
 
 interface String {
 	/**
@@ -11,6 +10,7 @@ interface String {
 	 * @example
 	 * const myString = "HELLO WORLD";
 	 * console.log("Size of string is: " + myString.length);
+	 * @targetName len
 	 */
 	readonly length: number;
 
@@ -68,6 +68,7 @@ interface String {
 	 * const myString = "42 as an answer is wrong";
 	 * const hasWordAtTheEnd = myString.isMatch("\\w+$");
 	 * console.log(hasWordAtTheEnd); // Prints true
+	 * @targetName is_match
 	 */
 	isMatch(pattern: string | RegExp, regexOptions?: string): boolean;
 
@@ -88,6 +89,7 @@ interface String {
 	 * @example
 	 * const myString = "HELLO WORLD";
 	 * console.log(myString.toLowerCase()); // Prints "hello world"
+	 * @targetName lower
 	 */
 	toLowerCase(): string;
 
@@ -97,6 +99,7 @@ interface String {
 	 * @example
 	 * const myString = "hello world";
 	 * console.log(myString.toUpperCase()); // Prints "HELLO WORLD"
+	 * @targetName upper
 	 */
 	toUpperCase(): string;
 
@@ -158,6 +161,7 @@ interface String {
 	 * @example
 	 * const myString = "1";
 	 * console.log(myString.toInt() + 41); // Prints 42
+	 * @targetName to_int
 	 */
 	toInt(): number | string;
 
@@ -211,6 +215,7 @@ interface String {
 	 * Returns a string value that is made from count copies appended together.
 	 *
 	 * If count is 0, the empty string is returned.
+	 * @targetName repeatSelf
 	 */
 	repeat(count: number): string;
 
@@ -227,6 +232,14 @@ interface String {
 	readonly [index: number]: string;
 }
 
+interface StringConstructor {
+	new (value?: any): String;
+	(value?: any): string;
+	readonly prototype: String;
+}
+
+declare var String: StringConstructor;
+
 interface Number {
 	/** Returns a string representation of a number. */
 	toString(): string;
@@ -238,29 +251,32 @@ interface Number {
 	toFixed(fractionDigits?: number): string;
 }
 
+interface NumberConstructor {
+	new (value?: any): Number;
+	(value?: any): number;
+	readonly prototype: Number;
+}
+
+declare var Number: NumberConstructor;
+
+interface Boolean {}
+interface BooleanConstructor {
+	// new (value?: any): Boolean;
+	// <T>(value?: T): boolean;
+	readonly prototype: Boolean;
+}
+
+declare var Boolean: BooleanConstructor;
+
 interface Function {
 	/** Returns a string representation of a function. */
 	toString(): string;
 }
 
-declare var String: {
-	new (value?: any): String;
-	(value?: any): string;
-	readonly prototype: String;
-};
-
-declare var Number: {
-	new (value?: any): Number;
-	(value?: any): number;
-	readonly prototype: Number;
-};
-
-declare var Boolean: {
-	new (value?: any): Boolean;
-	<T>(value?: T): boolean;
-	readonly prototype: Boolean;
-};
-
-declare var Function: {
+interface FunctionConstructor {
+	// new (...args: string[]): Function;
+	// (...args: string[]): Function;
 	readonly prototype: Function;
-};
+}
+
+declare var Function: FunctionConstructor;

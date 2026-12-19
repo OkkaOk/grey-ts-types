@@ -28,7 +28,10 @@ interface ObjectConstructor {
 	assign<T extends {}, U, V, W>(target: T, source: U, source2: V, source3: W): T & U & V & W;
 	assign(target: object, ...sources: any[]): any;
 
-	/** Returns the number of items inside the object */
+	/**
+	 * Returns the number of items inside the object
+	 * @targetName len
+	 */
 	size<T extends Record<any, any>>(o: T): number;
 
 	/** Returns an array of keys of the object */

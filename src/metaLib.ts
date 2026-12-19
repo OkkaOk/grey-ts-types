@@ -2,10 +2,15 @@ declare namespace GreyHack {
 	interface MetaLib {
 		classID: "MetaLib";
 
-		/** The name of the library. An example of a name would be `init.so`. */
+		/**
+		 * The name of the library. An example of a name would be `init.so`.
+		 * @targetName lib_name
+		 */
 		get libName(): string;
 
-		/** Version number of the library. An example of a version number would be `1.0.0`. */
+		/**
+		 * Version number of the library. An example of a version number would be `1.0.0`.
+		 */
 		get version(): string;
 
 		/**
@@ -13,7 +18,9 @@ declare namespace GreyHack {
 		 *
 		 * A valid Neurobox engineer's username and password are required to access this mode.
 		 *
-		 * If successful, the {@link DebugLibrary} object is returned; in case of an error, a string with details is provided. */
+		 * If successful, the {@link DebugLibrary} object is returned; in case of an error, a string with details is provided.
+		 * @targetName debug_tools
+		 */
 		debugTools(user: string, password: string): DebugLibrary | string;
 
 		/**
@@ -22,6 +29,7 @@ declare namespace GreyHack {
 		 * If the getdate parameter is set to true, the function will return a string containing the date of the last patch. The data format is as follows: `dd/MM/yyyy`.
 		 *
 		 * Additionally if there is any error the return value will be a string.
+		 * @targetName is_patched
 		 */
 		isPatched(getDate?: false): boolean | string;
 		isPatched(getDate: true): string;

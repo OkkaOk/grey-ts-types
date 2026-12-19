@@ -5,6 +5,7 @@ declare var globals: any;
 declare var params: string[];
 
 declare namespace GreyHack {
+	/** @targetName active_user */
 	function activeUser(): string;
 	function bitAnd(a: number, b: number): number;
 	function bitOr(a: number, b: number): number;
@@ -14,44 +15,70 @@ declare namespace GreyHack {
 	function cd(path: string): string;
 	function char(code: number): string;
 	function code(char: string): number;
+	/** @targetName command_info */
 	function commandInfo(commandName: string): string;
+	/** @targetName create_window */
 	function createWindow(title: string, width?: number, height?: number): Window;
+	/** @targetName current_date */
 	function currentDate(): string;
+	/** @targetName current_path */
 	function currentPath(): string;
 	function exit(message?: string): never;
+	/** @targetName format_columns */
 	function formatColumns(columns: string): string;
+	/** @targetName get_abs_path */
 	function getAbsPath(path: string, basePath?: string): string;
+	/** @targetName get_ctf */
 	function getCtf(user: string, password: string, eventName: string): CtfEvent | string;
+	/** @targetName get_custom_object */
 	function getCustomObject<T = object>(): T & Record<string, any>;
+	/** @targetName get_router */
 	function getRouter(ip?: string): Router | null;
 	function getShell(): Shell;
+	/** @targetName get_shell */
 	function getShell(username: string, password: string): Shell | null;
+	/** @targetName get_switch */
 	function getSwitch(ip: string): Router | null;
 	function hash(value: any): number;
+	/** @targetName home_dir */
 	function homeDir(): string;
+	/** @targetName import_code */
 	function importCode(path: string): null;
+	/** @targetName include_lib */
 	function includeLib(path: string): LibTypes[keyof LibTypes] | null;
+	/** @targetName is_lan_ip */
 	function isLanIp(ip: string): boolean;
+	/** @targetName is_valid_ip */
 	function isValidIp(ip: string): boolean;
+	/** @targetName launch_path */
 	function launchPath(): string;
+	/** @targetName mail_login */
 	function mailLogin(user: string, pass: string): MetaMail | string;
 	function md5(value: string): string;
 	function nslookup(webAddress: string): string;
+	/** @targetName parent_path */
 	function parentPath(path: string): string;
+	/** @targetName program_path */
 	function programPath(): string;
 	function range(start: number, end?: number, increment?: number): number[];
+	/** @targetName reset_ctf_password */
 	function resetCtfPassword(newPassword: string): true | string;
 	function slice<T extends Array<any> | string>(value: T, startIndex?: number, endIndex?: number): T extends string ? string : T;
 	function str(value: any): string;
 	function time(): number;
+	/** @targetName user_bank_number */
 	function userBankNumber(): string | null;
+	/** @targetName user_input */
 	function userInput(message?: string, isPassword?: boolean, anyKey?: boolean, addToHistory?: boolean, echo?: boolean): string;
+	/** @targetName poll_input */
 	function pollInput(): string;
+	/** @targetName user_mail_address */
 	function userMailAddress(): string | null;
 	function wait(seconds?: number): null;
 	function whois(ip: string): string;
 	function yield(): null;
 
+	/** @targetName typeof */
 	function getType(value: any): string;
 
 	function isType<T extends keyof GameTypeMap>(value: any, type: T): value is GameTypeMap[T];

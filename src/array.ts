@@ -1,7 +1,7 @@
 interface Array<T> {
 	/**
 	 * Returns a number representing the count of values inside the array.
-	 *
+	 * @targetName len
 	 */
 	readonly length: number;
 
@@ -65,6 +65,7 @@ interface Array<T> {
 	 * const myList = [42, 1, 3];
 	 * const answer = myList.shift();
 	 * console.log("Answer to everything: " + answer);
+	 * @targetName pull
 	 */
 	shift(): T | null;
 
@@ -82,6 +83,7 @@ interface Array<T> {
 
 	/**
 	 * Appends new elements to the end of an array, and returns the new length of the array.
+	 * @targetName push_many
 	 */
 	push(...items: T[]): number;
 
@@ -218,6 +220,8 @@ interface Array<T> {
 	[n: number]: T;
 }
 
-declare var Array: {
+interface ArrayConstructor {
 	readonly prototype: Array<any>;
-};
+}
+
+declare var Array: ArrayConstructor;

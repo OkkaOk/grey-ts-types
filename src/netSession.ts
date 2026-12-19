@@ -24,6 +24,7 @@ declare namespace GreyHack {
 		 *     const metaLib = netSession.dumpLib();
 		 *     console.log(`Library: ${metaLib.libName}-${metaLib.version}`);
 		 * }
+		 * @targetName dump_lib
 		 */
 		dumpLib(): MetaLib;
 
@@ -50,6 +51,7 @@ declare namespace GreyHack {
 		 *
 		 * 	netSession.floodConnection();
 		 * }
+		 * @targetName flood_connection
 		 */
 		floodConnection(): null;
 
@@ -68,6 +70,7 @@ declare namespace GreyHack {
 		 * if (netSession) {
 		 * 	console.log("Gateway clients: " + netSession.getNumConnGateway())
 		 * }
+		 * @targetName get_num_conn_gateway
 		 */
 		getNumConnGateway(): number;
 
@@ -86,16 +89,26 @@ declare namespace GreyHack {
 		 * if (netSession) {
 		 * 	console.log("Port forwards: " + netSession.getNumPortforward())
 		 * }
+		 * @targetName get_num_portforward
 		 */
 		getNumPortforward(): number;
 
-		/** Returns the number of user accounts on the system. */
+		/**
+		 * Returns the number of user accounts on the system.
+		 * @targetName get_num_users
+		 */
 		getNumUsers(): number;
 
-		/** Return a boolean indicating if there is an active user on the system */
+		/**
+		 * Return a boolean indicating if there is an active user on the system
+		 * @targetName is_any_active_user
+		 */
 		isAnyActiveUser(): boolean;
 
-		/** Return a boolean indicating if there is an active root user on the system */
+		/**
+		 * Return a boolean indicating if there is an active root user on the system
+		 * @targetName is_root_active_user
+		 */
 		isRootActiveUser(): boolean;
 	}
 }

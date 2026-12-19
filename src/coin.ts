@@ -7,12 +7,14 @@ declare namespace GreyHack {
 		 * It is necessary to provide the PIN of the owner's wallet that wants to register.
 		 *
 		 * In case of success, the method will return true. In case of an error, a string with the details is returned.
+		 * @targetName create_subwallet
 		 */
 		createSubWallet(walletID: string, pin: string, subwalletUser: string, subwalletPassword: string): string | true;
 
 		/** Returns the configured address that will be shown to users who do not have the currency, indicating where they have to register.
 		 *
 		 * In case of an error, it returns a string with details.
+		 * @targetName get_address
 		 */
 		getAddress(): string;
 
@@ -20,6 +22,7 @@ declare namespace GreyHack {
 		 * Returns a number representing the defined interval in which each user receives a coin reward when mining.
 		 *
 		 * In case of failure, the method will return a string with details.
+		 * @targetName get_cycle_mining
 		 */
 		getCycleMining(): number | string;
 
@@ -27,6 +30,7 @@ declare namespace GreyHack {
 		 * Returns a number representing the amount of coins that have been mined so far.
 		 *
 		 * In case of an error, it returns a string with details.
+		 * @targetName get_mined_coins
 		 */
 		getMinedCoins(): number | string;
 
@@ -34,6 +38,7 @@ declare namespace GreyHack {
 		 * Returns a number representing the amount of coins that will be received as a reward after each mining cycle.
 		 *
 		 * In case of failure, the method will return a string with details.
+		 * @targetName get_reward
 		 */
 		getReward(): number | string;
 
@@ -41,6 +46,7 @@ declare namespace GreyHack {
 		 * Returns a {@link SubWallet} on success.
 		 *
 		 * In case of error, it returns a string with the details.
+		 * @targetName get_subwallet
 		 */
 		getSubwallet(subwalletUser: string): SubWallet | string;
 
@@ -48,16 +54,21 @@ declare namespace GreyHack {
 		 * Returns an array where each item is a {@link SubWallet}, including all the accounts registered in the cryptocurrency.
 		 *
 		 * In case of error, it returns a string with the details.
+		 * @targetName get_subwallets
 		 */
 		getSubwallets(): SubWallet[] | string;
 
-		/** Resets the password of the coin. It returns true if resetting was successful; otherwise, it will return a string. */
+		/**
+		 * Resets the password of the coin. It returns true if resetting was successful; otherwise, it will return a string.
+		 * @targetName reset_password
+		 */
 		resetPassword(newPassword: string): true | string;
 
 		/**
 		 * Configures a valid address that will be shown to users who do not have the currency, indicating where to register.
 		 *
 		 * In case of an error, it returns a string with the details. In case of success, true will be returned.
+		 * @targetName setAddress
 		 */
 		setAddress(address: string): true | string;
 
@@ -67,6 +78,7 @@ declare namespace GreyHack {
 		 * The interval cannot be lower than 1 and not higher than 2160.
 		 *
 		 * On success, it will return true. In case of failure, the method will return a string with details.
+		 * @targetName set_cycle_mining
 		 */
 		setCycleMining(rateHours: number): true | string;
 
@@ -74,6 +86,7 @@ declare namespace GreyHack {
 		 * Assigns the reward that miners will receive after each mining cycle. The reward value has to be above one.
 		 *
 		 * On success, it will return true. In case of failure, the method will return a string with details.
+		 * @targetName set_reward
 		 */
 		setReward(coinAmount: number): true | string;
 
@@ -88,10 +101,16 @@ declare namespace GreyHack {
 	interface SubWallet {
 		classID: "subwallet";
 
-		/** The name of the wallet to which this subwallet belongs. */
+		/**
+		 * The name of the wallet to which this subwallet belongs.
+		 * @targetName wallet_username
+		 */
 		get walletUsername(): string;
 
-		/** Returns a boolean indicating if the credentials are correct. For some cases, this method will return a string with an error message. */
+		/**
+		 * Returns a boolean indicating if the credentials are correct. For some cases, this method will return a string with an error message.
+		 * @targetName check_password
+		 */
 		checkPassword(password: string): true | string;
 
 		/** Deletes the account registered in the cryptocurrency.
@@ -100,13 +119,22 @@ declare namespace GreyHack {
 		 */
 		delete(): boolean | string;
 
-		/** Returns a number of coins of a given currency. In case of error, a string with the details is returned. */
+		/**
+		 * Returns a number of coins of a given currency. In case of error, a string with the details is returned.
+		 * @targetName get_balance
+		 */
 		getBalance(): number | string;
 
-		/** Returns a string with the information stored by the coin creator. */
+		/**
+		 * Returns a string with the information stored by the coin creator.
+		 * @targetName get_info
+		 */
 		getInfo(): string;
 
-		/** Returns a string with the username associated with this subwallet. On failure, this method returns a string with an error message. */
+		/**
+		 * Returns a string with the username associated with this subwallet. On failure, this method returns a string with an error message.
+		 * @targetName get_user
+		 */
 		getUser(): string;
 
 		/**
@@ -115,6 +143,7 @@ declare namespace GreyHack {
 		 * Index 0 is a string with the other subWallet. Index 1 is an integer with the amount. Index 2 is a number indicating the direction of the transaction (0 for Deposit, 1 for Withdrawal). Index 3 is a string indicating the date of the transaction.
 		 *
 		 * On failure, this method will either return false or a string with an error message.
+		 * @targetName last_transaction
 		 */
 		lastTransaction(): [string, number, 0 | 1, string] | false | string;
 
@@ -129,6 +158,7 @@ declare namespace GreyHack {
 		 * Stores optional information in the Subwallet for any use.
 		 *
 		 * Upon success, true will be returned. In case of failure, a string with details will be returned.
+		 * @targetName set_info
 		 */
 		setInfo(info: string): true | string;
 	}
@@ -144,6 +174,7 @@ declare namespace GreyHack {
 		 * If there is no eligible offer to sell at that time, the offer to buy will remain publicly visible until a new offer to sell satisfies the requirements.
 		 *
 		 * If the publication has been successful, true is returned. In case of error, a string with the details is returned.
+		 * @targetName buy_coin
 		 */
 		buyCoin(coinName: string, coinAmount: number, unitPrice: number, subwalletUser: string): true | string;
 
@@ -151,10 +182,14 @@ declare namespace GreyHack {
 		 * Cancel any pending offer of a certain coin.
 		 *
 		 * On success, an empty string will be returned. On failure, a string with an error message will be returned.
+		 * @targetName cancel_pending_trade
 		 */
 		cancelPendingTrade(coinName: string): string;
 
-		/** Returns a number of coins of a given currency. In case of error, a string with the details is returned. */
+		/**
+		 * Returns a number of coins of a given currency. In case of error, a string with the details is returned.
+		 * @targetName get_balance
+		 */
 		getBalance(coinName: string): number | string;
 
 		/**
@@ -188,6 +223,7 @@ declare namespace GreyHack {
 		 * 	}
 		 * 	console.log(`${quantity} coins with a unit price of ${unitPrice}\n`);
 		 * }
+		 * @targetName get_global_offers
 		 */
 		getGlobalOffers(coinName: string): string | Record<string, ["Buy" | "Sell", number, number]>;
 
@@ -197,16 +233,21 @@ declare namespace GreyHack {
 		 * Index 0 of the array represents the type of offer with a string (Buy/Sell), index 1 represents the quantity to be sold or bought, and index 2 represents the price per unit.
 		 *
 		 * On failure, this method will return a string with details.
+		 * @targetName get_pending_trade
 		 */
 		getPendingTrade(coinName: string): ["Buy" | "Sell", number, number] | string;
 
-		/** Returns a string with a PIN that refreshes every few minutes. This PIN is used to obtain an account in cryptocurrency services. */
+		/**
+		 * Returns a string with a PIN that refreshes every few minutes. This PIN is used to obtain an account in cryptocurrency services.
+		 * @targetName get_pin
+		 */
 		getPin(): string;
 
 		/**
 		 * Returns an array where each item is a string with the names of the coins available in the wallet.
 		 *
 		 * On failure this method returns a string with an error message.
+		 * @targetName list_coins
 		 */
 		listCoins(): string[] | string;
 
@@ -214,6 +255,7 @@ declare namespace GreyHack {
 		 * Returns an array where each item is a string containing the names of all the currencies that exist.
 		 *
 		 * In case of failure, this method returns a string with details.
+		 * @targetName list_global_coins
 		 */
 		listGlobalCoins(): string[] | string;
 
@@ -221,6 +263,7 @@ declare namespace GreyHack {
 		 * Change the password of the wallet. Only the account owner can perform this action.
 		 *
 		 * If the process is completed successfully, true will be returned. In case of an error, a string with details will be returned.
+		 * @targetName reset_password
 		 */
 		resetPassword(newPassword: string): true | string;
 
@@ -230,6 +273,7 @@ declare namespace GreyHack {
 		 * The sale will be finalized if there is any purchase offer with a price greater than or equal to that proposed in the sale. If there is no existing offer to buy that matches the requirements at that time, the offer to sell will remain publicly visible until a new offer to buy satisfies the requirements.
 		 *
 		 * If the publication has been successful, true is returned. In case of error, a string with the details is returned.
+		 * @targetName sell_coin
 		 */
 		sellCoin(coinName: string, coinAmount: number, unitPrice: number, subwalletUser: string): true | string;
 
@@ -237,6 +281,7 @@ declare namespace GreyHack {
 		 * Returns a number representing the count of devices mining a specific coin for the same wallet.
 		 *
 		 * In case of an error, a string with details is returned.
+		 * @targetName show_nodes
 		 */
 		showNodes(coinName: string): string | number;
 	}

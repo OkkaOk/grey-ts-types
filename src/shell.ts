@@ -2,7 +2,10 @@ declare namespace GreyHack {
 	interface FtpShell {
 		classID: "ftpShell";
 
-		/** Returns a computer related to the shell. */
+		/**
+		 * Returns a computer related to the shell.
+		 * @targetName host_computer
+		 */
 		get hostComputer(): FtpComputer;
 
 		/**
@@ -32,7 +35,10 @@ declare namespace GreyHack {
 	interface Shell {
 		classID: "shell";
 
-		/** Returns a computer related to the shell. */
+		/**
+		 * Returns a computer related to the shell.
+		 * @targetName host_computer
+		 */
 		get hostComputer(): Computer;
 
 		/**
@@ -50,6 +56,7 @@ declare namespace GreyHack {
 		 * This method can only connect to ports running an SSH or FTP service. SSH services usually run on port 22 and FTP services usually on port 21. Keep in mind to pass the right service value depending on which service is going to be used. By default, it will use SSH as the service. Please note that connecting will leave a log entry.
 		 *
 		 * In case of failure, a string is returned containing details. If this method is run in an SSH encryption process, or if the computer is not connected to the internet, a runtime exception will be thrown.
+		 * @targetName connect_service
 		 */
 		connectService(ip: string, port: number, user: string, password: string, service?: "ssh" | "ftp"): Shell | FtpShell | string | null;
 
@@ -90,6 +97,7 @@ declare namespace GreyHack {
 		 * The terminal's color will change, displaying the IP of the connected shell. Script execution will be stopped upon starting a new terminal, unless this is called from another script that was executed via {@link launch}. In that case, you will enter the shell after closing your root-level script within that terminal window.
 		 *
 		 * Using this method within an SSH encryption process will cause an error to be thrown, preventing further script execution.
+		 * @targetName start_terminal
 		 */
 		startTerminal(): never;
 	}

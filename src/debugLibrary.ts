@@ -6,6 +6,7 @@ declare namespace GreyHack {
 		 * Applies a patch containing corrected code to the specified text file at the provided path.
 		 *
 		 * Returns a string with the result of the operation.
+		 * @targetName apply_patch
 		 */
 		applyPatch(path: string): string;
 
@@ -34,6 +35,7 @@ declare namespace GreyHack {
 		 * If potential vulnerabilities are detected due to errors in these lines, this method will print partial objects that could be obtained by exploiting the vulnerability, along with the affected memory zone and detailed vulnerability information.
 		 *
 		 * In case of failure, this function returns a string with an error message.
+		 * @targetName unit_testing
 		 */
 		unitTesting(errorLines: number[]): string;
 	}

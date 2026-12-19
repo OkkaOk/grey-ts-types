@@ -9,6 +9,7 @@ declare namespace GreyHack {
 		 * for (const port of router.usedPorts()) {
 		 * 	console.log("Port " + port.portNumber + " is in use!");
 		 * }
+		 * @targetName port_number
 		 */
 		get portNumber(): number;
 
@@ -20,6 +21,7 @@ declare namespace GreyHack {
 		 * 	const state = port.isClosed() ? "closed" : "open";
 		 * 	console.log("Port " + port.portNumber + " is " + state + "!");
 		 * }
+		 * @targetName is_closed
 		 */
 		isClosed(): boolean;
 
@@ -30,6 +32,7 @@ declare namespace GreyHack {
 		 * for (const port of router.usedPorts()) {
 		 * 	console.log("Port " + port.portNumber + " is pointed to " + port.getLanIp() + "!");
 		 * }
+		 * @targetName get_lan_ip
 		 */
 		getLanIp(): string;
 	}

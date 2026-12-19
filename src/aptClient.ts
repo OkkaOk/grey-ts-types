@@ -15,6 +15,7 @@ declare namespace GreyHack {
 		 * 	console.log("Failed to add repo: " + failString);
 		 * else
 		 * 	console.log("Added repo successfully!");
+		 * @targetName add_repo
 		 */
 		addRepo(repositoryAddress: string, port?: number): string;
 
@@ -24,6 +25,7 @@ declare namespace GreyHack {
 		 * On success, it will return a boolean, with false indicating that there is no new version, while true indicates that there is a new version available.
 		 *
 		 * In case of failure, it will return a string containing an error message.
+		 * @targetName check_upgrade
 		 */
 		checkUpgrade(filePath: string): boolean | string;
 
@@ -31,6 +33,7 @@ declare namespace GreyHack {
 		 * Deletes a repository address from the `/etc/apt/sources.txt` file.
 		 *
 		 * On success, it will return an empty string. In case of failure, it will return a string with an error message.
+		 * @targetName del_repo
 		 */
 		delRepo(repositoryAddress: string): string;
 

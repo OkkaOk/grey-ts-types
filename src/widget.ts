@@ -13,6 +13,7 @@ declare namespace GreyHack {
 		 * Returns the value the widget had in the last event received with `waitEvent` or `pollEvent`.
 		 *
 		 * Returns null if the widget has no value or the window is closed.
+		 * @targetName get_value
 		 */
 		getValue(): T | null;
 
@@ -27,6 +28,7 @@ declare namespace GreyHack {
 		 * - Progress bar: a number from 0 (empty) to 1 (full).
 		 *
 		 * Returns true, or null if the window is closed. Labels, buttons and containers have no value.
+		 * @targetName set_value
 		 */
 		setValue(value: T): true | null;
 	}
@@ -36,6 +38,7 @@ declare namespace GreyHack {
 		 * Changes the text of a label, of a button or of the caption of a checkbox. The text is limited to 4000 characters.
 		 *
 		 * Returns true, or null if the window is closed
+		 * @targetName set_text
 		 */
 		setText(text: string): true | null;
 	}
@@ -65,6 +68,7 @@ declare namespace GreyHack {
 		 * 	}
 		 * }
 		 * window.close();
+		 * @targetName set_color
 		 */
 		setColor(color: string): true | null;
 	}
@@ -88,6 +92,7 @@ declare namespace GreyHack {
 		 * 	if (evt.id === "sure") ok.setEnabled(!!evt.values["sure"]);
 		 * }
 		 * window.close();
+		 * @targetName set_enabled
 		 */
 		setEnabled(enabled: boolean): true | null;
 	}
@@ -100,6 +105,7 @@ declare namespace GreyHack {
 		 *
 		 * Returns true, or null if the window is closed.
 		 * @param items An array with up to 100 elements, each one a string of at most 64 characters.
+		 * @targetName set_items
 		 */
 		setItems(items: string[]): true | null;
 	}
@@ -139,6 +145,7 @@ declare namespace GreyHack {
 		 * If visible is false the widget is no longer shown and takes up no space, and the rest of the window is rearranged. When it is shown again it appears in the same place and with the same content. Hiding a row or a column also hides the widgets it contains. The program stops receiving the events of a hidden widget, but its value can still be read with `getValue`.
 		 *
 		 * Returns true, or null if the window is closed.
+		 * @targetName set_visible
 		 */
 		setVisible(visible: boolean): true | null;
 	}

@@ -46,6 +46,7 @@ declare namespace GreyHack {
 		 * 	const metaLib = netSession.dumpLib();
 		 * 	console.log(`Library: ${metaLib.libName}-${metaLib.version}`);
 		 * }
+		 * @targetName net_use
 		 */
 		netUse(ip: string, port: number): NetSession | null;
 
@@ -63,6 +64,7 @@ declare namespace GreyHack {
 		 * const result = metax.rshellClient("1.1.1.1", 1222, "bgprocess");
 		 * if (isType(result, "string"))
 		 * 	console.log("Failed to launch rshell client: " + result);
+		 * @targetName rshell_client
 		 */
 		rshellClient(ip: string, port: number, processName?: string): true | string;
 
@@ -86,6 +88,7 @@ declare namespace GreyHack {
 		 * } else {
 		 * 	console.log("Failed to remove rshells.");
 		 * }
+		 * @targetName rshell_remove
 		 */
 		rshellRemove(shells?: Shell[]): boolean | string;
 
@@ -105,6 +108,7 @@ declare namespace GreyHack {
 		 * 	exit("Failed to get reverse shells: " + shells)
 		 *
 		 * console.log(`You have access to ${shells.length} shells`);
+		 * @targetName rshell_server
 		 */
 		rshellServer(): Shell[] | string;
 
@@ -162,6 +166,7 @@ declare namespace GreyHack {
 		 * 		// Do stuff with result...
 		 * 	}
 		 * }
+		 * @targetName scan_address
 		 */
 		scanAddress(metaLib: MetaLib, memoryAddress: string): string | null;
 

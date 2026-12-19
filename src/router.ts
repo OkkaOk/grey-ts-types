@@ -9,6 +9,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("BSSID: " + router.bssidName);
+		 * @targetName bssid_name
 		 */
 		get bssidName(): string;
 
@@ -19,6 +20,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("ESSID: " + router.essidName);
+		 * @targetName essid_name
 		 */
 		get essidName(): string;
 
@@ -29,6 +31,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("Kernel router version: " + router.kernelVersion);
+		 * @targetName kernel_version
 		 */
 		get kernelVersion(): string;
 
@@ -39,6 +42,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("Local IP: " + router.localIp);
+		 * @targetName local_name
 		 */
 		get localIp(): string;
 
@@ -49,6 +53,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("Public IP: " + router.publicIp);
+		 * @targetName public_ip
 		 */
 		get publicIp(): string;
 
@@ -75,6 +80,7 @@ declare namespace GreyHack {
 		 * 		}
 		 * 	}
 		 * }
+		 * @targetName device_ports
 		 */
 		devicePorts(ip: string): Port[] | string | null;
 
@@ -89,6 +95,7 @@ declare namespace GreyHack {
 		 * for (const ip of router.devicesLanIp()) {
 		 * 	console.log(ip + " found!");
 		 * }
+		 * @targetName devices_lan_ip
 		 */
 		devicesLanIp(): string[];
 
@@ -99,6 +106,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("Firewall rules: " + router.firewallRules().join(", "));
+		 * @targetName firewall_rules
 		 */
 		firewallRules(): string[];
 
@@ -111,6 +119,7 @@ declare namespace GreyHack {
 		 * if (!router) exit();
 		 *
 		 * console.log("Connection speed: " + router.netSpeed());
+		 * @targetName net_speed
 		 */
 		netSpeed(): 3 | 6 | 12 | 20 | 25 | null;
 
@@ -125,6 +134,7 @@ declare namespace GreyHack {
 		 * 	if (!pingedPort) continue;
 		 * 	console.log("Pinged " + pingedPort.portNumber);
 		 * }
+		 * @targetName ping_port
 		 */
 		pingPort(portNumber: number): Port | null;
 
@@ -139,6 +149,7 @@ declare namespace GreyHack {
 		 * for (const port of router.usedPorts()) {
 		 * 	console.log(router.portInfo(port));
 		 * }
+		 * @targetName port_info
 		 */
 		portInfo(port: Port): string | null;
 
@@ -151,6 +162,7 @@ declare namespace GreyHack {
 		 * for (const port of router.usedPorts()) {
 		 * 	console.log("Port " + port.portNumber + " is available!");
 		 * }
+		 * @targetName used_ports
 		 */
 		usedPorts(): Port[];
 	}
